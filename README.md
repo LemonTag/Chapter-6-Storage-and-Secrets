@@ -141,7 +141,7 @@ Finding: The backup storage account stmadhatlabbackup exposed its container cont
 This bypassed the authentication protections used by the primary storage account and created an unintended path to potentially sensitive customer data.
 
 <details>
-<summary><b>Evidence 1 – Public Container Listing</b></summary>
+<summary><b>Public Container Listing</b></summary>
 
 
 
@@ -151,7 +151,7 @@ This bypassed the authentication protections used by the primary storage account
 
 
 <details>
-<summary><b>Evidence 2 – Retrieved Blob and Flag</b></summary>
+<summary><b> Retrieved Blob and Flag</b></summary>
 
 
 
@@ -159,9 +159,6 @@ This bypassed the authentication protections used by the primary storage account
 <img width="664" height="143" alt="Screenshot 2026-12-16 180533" src="https://github.com/user-attachments/assets/95f08926-feff-4949-b3da-4a147c091e15" />
 
 
-hat are the implications of not having PIM. Or what if interns or even seniors deploy resources carelessly without reviewing anything?
-
-With not having PIM anyone can access anything and can accidently more customers data released into the open. With the interns and sneiors being careless they can have a lot of leaks that the attackers can used and find ways to steal custorms data. 
 
 
 ## What broke / what surprised me
@@ -172,6 +169,18 @@ What you determined, plus 2 or 3 recommendations as if you were reporting to the
 
 ## What I learned
 3 to 5 bullets. At least one technical, one "what I'd do differently."
+
+
+
+Additional Security Question: What Are the Implications of Not Having PIM?
+
+Without PIM, organizations risk leaving users with permanent privileged permissions instead of granting elevated access only when needed.
+
+For example, an intern or senior developer might receive Contributor permissions to deploy a temporary resource. If those permissions are never reviewed or removed, they could continue making changes to sensitive resources.
+
+Careless deployments can introduce vulnerabilities such as publicly exposed storage accounts, incorrect network configurations, and excessive permissions.
+
+Attackers could exploit these weaknesses to access sensitive customer information or disrupt business operations.
 
 
 
