@@ -192,7 +192,8 @@ This created an additional path to potentially sensitive customer data outside t
 
 **Screenshot – Public Container Listing**
 
-![Public Container Listing](https://github.com/user-attachments/assets/ed16f99e-feff-4949-b3da-4a147c091e15)
+![Public Container Listing](<img width="415" height="206" alt="image" src="https://github.com/user-attachments/assets/db89ea68-0910-424f-b2dc-7879db87382d" />
+)
 
 **Screenshot – Retrieved Blob and Lab Flag**
 
