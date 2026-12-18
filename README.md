@@ -162,15 +162,38 @@ This bypassed the authentication protections used by the primary storage account
 
 
 ## What broke / what surprised me
-The most credible section in the document. Dead ends, wrong guesses, the thing that took an hour. Employers know real work is messy. This section separates you from certificate collectors.
+During the investigation, I discovered an unexpected second copy of the data that was publicly accessible. What surprised me most was that this secondary copy was not known to the people involved in the original investigation.
+
+This showed me that securing the primary storage account does not guarantee that every copy of the data is protected. A secondary copy can introduce a separate security risk if it is overlooked or does not follow the same security controls.
+
+The biggest lesson was that I needed to look beyond the original storage account and investigate where else the data might exist.
+
+
+
 
 ## Findings and recommendations
-What you determined, plus 2 or 3 recommendations as if you were reporting to the resource owner.
+### Findings
+
+- The primary customer data is stored in Azure Blob Storage.
+- The application uses identity-based access and a managed identity to retrieve secrets from Key Vault.
+- The storage network configuration uses a private connectivity approach.
+- An unexpected second copy of the data was discovered with public accessibility.
+- The secondary copy was not known to the people involved in the investigation, creating a potential gap in data ownership and security oversight.
+
+### Recommendations
+
+1. **Remove unnecessary copies:** Once a secondary copy is no longer needed, securely delete it after confirming ownership, retention requirements, and backup policies.
+2. **Review public access:** Investigate the secondary copy's permissions and restrict public access immediately if it is not explicitly required.
+3. **Improve communication and inventory:** Document all storage locations and secondary copies, and notify the responsible resource owners whenever additional copies are created.
+
+
 
 ## What I learned
-3 to 5 bullets. At least one technical, one "what I'd do differently."
-
-
+- **Technical:** I learned how Azure Blob Storage, Private Endpoints, managed identities, and Key Vault work together to protect application data.
+- **Data exposure:** Securing the primary storage account does not automatically secure secondary copies. Every copy needs to be investigated.
+- **Communication:** I learned the importance of communicating with resource owners and team members, especially when discovering storage locations that nobody knew existed.
+- **Data management:** Unnecessary copies should be securely deleted once they are no longer needed, following the organization's retention and backup policies.
+- **What I would do differently:** In future investigations, I would check for secondary storage locations earlier instead of focusing only on the primary storage account.
 
 Additional Security Question: What Are the Implications of Not Having PIM?
 
@@ -192,23 +215,34 @@ The lab hands you the outline. Use it, because it's the order a real data-trace 
 
 
 THE DATA: Which storage account, what type, what redundancy. Where does the data actually live?
-
+The customer data is stored in the Azure Blob Storage account stmadhatlabchap6.
+- Storage account: stmadhatlabchap6
+- Service: Azure Blob Storage
+- Blob endpoint: https://stmadhatlabchap6.blob.core.windows.net
 
 
 THE KEY POSTURE: Is shared-key access even on the table or is identity the only way in? What can the app's identity actually do?
+The storage account uses identity-based access rather than shared-key authentication.
 
+The application must authenticate using an identity and receive the appropriate permissions to access the storage account.
 
 
 THE NETWORK: How does traffic reach the data without crossing the public internet?
 
+The application reaches Blob Storage through a private network connection using an IP address assigned to the Private Endpoint.
 
+This allows the application to communicate with the storage account without requiring traffic to travel over the public internet.
 
 THE SECRET: How does the app get its connection string at runtime without hardcoding it anywhere?
+Azure Key Vault stores the application's secret information.
 
+The application uses a managed identity to authenticate to Key Vault, with the Key Vault Secrets User role providing permission to read secrets.
 
 
 THE SECOND COPY: The ticket didn't mention that...
+During the storage investigation, I identified an unexpected secondary copy of the data that was not included in the original application architecture.
 
+The secondary copy appears to be publicly accessible, creating a potential exposure of customer data outside the intended private storage environment.
 
 
 
